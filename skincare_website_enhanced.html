@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environ Skincare - 25 Years of Expertise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #f5f5f5;
+            --accent: #6b9d6b;
+            --accent-light: #e8f0e8;
+            --text: #2c2c2c;
+            --text-light: #666;
+            --border: #e0e0e0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: white;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #fafafa 0%, white 100%);
+            display: flex;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content h1 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 2px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a8a5a;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-light);
+        }
+
+        /* Story Section */
+        .story {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            color: var(--primary);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-text {
+            padding: 2rem;
+        }
+
+        .story-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .timeline-item h4 {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+        }
+
+        .story-visual {
+            background: var(--accent-light);
+            padding: 3rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 5%;
+            background: var(--secondary);
+            margin: 3rem 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #e8f0e8 0%, #f0f8f0 100%);
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-benefits {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-benefits li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .product-benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Skincare Guides */
+        .guides {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .guide-card {
+            background: linear-gradient(135deg, var(--accent-light) 0%, white 100%);
+            padding: 2rem;
+            border-radius: 4px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .guide-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .guide-card p {
+            margin-bottom: 1rem;
+        }
+
+        .guide-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .guide-card a:hover {
+            gap: 1rem;
+        }
+
+        /* Blog Section */
+        .blog {
+            padding: 6rem 5%;
+            background: var(--secondary);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #e8f0e8 0%, #f0f8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .blog-card p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .read-more:hover {
+            gap: 1rem;
+        }
+
+        /* Routine Builder */
+        .routine-builder {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .routine-tabs {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .routine-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .routine-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .routine-content {
+            display: none;
+        }
+
+        .routine-content.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .routine-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .routine-step {
+            padding: 1.5rem;
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 2px;
+        }
+
+        .routine-step h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 5%;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 3rem 5%;
+                min-height: 50vh;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .routine-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">ENVIRON</div>
+            <ul>
+                <li><a href="#story">My Story</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#guides">Skin Guide</a></li>
+                <li><a href="#routines">Routines</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Radiant Skin Through Science & Experience</h1>
+            <p class="tagline">25 years of dedicated expertise in Environ skincare</p>
+            <p>From struggling with dehydrated, problematic skin to discovering the transformative power of Environ—and never looking back. I'm here to guide your skincare journey with authentic knowledge and proven results.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView()">Explore Products</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('story').scrollIntoView()">Learn My Story</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story" id="story">
+        <div class="section-header">
+            <h2>25 Years of Skincare Excellence</h2>
+            <p style="max-width: 600px; margin: 1rem auto;">A personal journey from problem skin to becoming a trusted Environ skincare specialist</p>
+        </div>
+
+        <div class="story-grid">
+            <div class="story-text">
+                <p><strong>The Beginning:</strong> It all started in 2003 during my cosmetology college days. Like many teens, I struggled with extremely dehydrated skin and persistent breakouts. I felt frustrated and searched everywhere for a solution.</p>
+
+                <p><strong>The Discovery:</strong> That's when I discovered Environ. I started with the essentials: Sebuwash, Antioxidant Gel, and the Rad (Retinyl Acetate) range. Within weeks, I saw the difference. Clear. Hydrated. Healthy.</p>
+
+                <p><strong>A Commitment:</strong> Since that moment over 25 years ago, I have never used anything else. I've watched these products transform countless clients' skin, and I've continuously educated myself on skincare science to provide the best guidance.</p>
+
+                <p><strong>My Mission:</strong> To share this life-changing skincare system with you, combining clinical expertise with personal experience.</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>2003</h4>
+                        <p>Cosmetology student struggling with problem skin discovers Environ</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2003-Present</h4>
+                        <p>Exclusive loyalty to Environ—25+ years of consistent, transformative results</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Today</h4>
+                        <p>Certified skincare specialist helping clients achieve healthy, radiant skin</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-visual">
+                <div>
+                    <div class="stat-box">
+                        <span class="stat-number">25+</span>
+                        <span class="stat-label">Years of Experience</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Satisfied Clients</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Environ Advocate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2>Signature Environ Products</h2>
+            <p style="max-width: 600px; margin: 1rem auto;">The core products that transformed my skin and continue to deliver results for every skin type</p>
+        </div>
+
+        <div class="products-grid" id="productsContainer"></div>
+    </section>
+
+    <!-- Skincare Guides -->
+    <section class="guides" id="guides">
+        <div class="section-header">
+            <h2>Skin Concern Guides</h2>
+            <p style="max-width: 600px; margin: 1rem auto;">Personalized guidance for your specific skin concerns</p>
+        </div>
+
+        <div class="guides-grid" id="guidesContainer"></div>
+    </section>
+
+    <!-- Routine Builder Section -->
+    <section class="routine-builder" id="routines">
+        <div class="section-header">
+            <h2>Skincare Routines</h2>
+            <p style="max-width: 600px; margin: 1rem auto;">Complete step-by-step routines for different skin types and concerns</p>
+        </div>
+
+        <div class="routine-tabs" id="routineTabs"></div>
+        <div id="routineContents"></div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="section-header">
+            <h2>Skincare Blog</h2>
+            <p style="max-width: 600px; margin: 1rem auto;">Expert tips, education, and insights on skincare and Environ products</p>
+        </div>
+
+        <div class="blog-grid" id="blogContainer"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding: 6rem 5%; background: var(--accent-light);">
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <h2 style="color: var(--primary);">Let's Transform Your Skin</h2>
+            <p style="margin: 1.5rem 0; font-size: 1.05rem;">Ready to start your skincare journey? Reach out for personalized product recommendations and consultation.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-direction: column;">
+                <input type="email" placeholder="Your email address" style="padding: 1rem; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem;">
+                <textarea placeholder="Tell me about your skin..." rows="4" style="padding: 1rem; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; font-family: inherit;"></textarea>
+                <button class="btn btn-primary" style="align-self: flex-start;">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About</h4>
+                <p>25+ years of dedicated skincare expertise with Environ. Helping clients achieve healthy, radiant skin through science and proven experience.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Sebuwash</a></li>
+                    <li><a href="#">Antioxidant Gel</a></li>
+                    <li><a href="#">RAD Collection</a></li>
+                    <li><a href="#">Complete Range</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#guides">Skin Guides</a></li>
+                    <li><a href="#routines">Routine Builder</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@environskin.com">Email</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Schedule Consultation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Environ Skincare Specialist. All rights reserved. | <a href="#" style="color: #999;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // CONTENT DATA - EASY TO EDIT!
+        // ==========================================
+        
+        const content = {
+            products: [
+                {
+                    name: "Sebuwash",
+                    description: "A gentle, balancing cleanser that removes impurities without stripping natural oils.",
+                    image: "🧼",
+                    benefits: ["Deep cleanses without irritation", "Balances pH", "Suitable for all skin types", "First step to healthy skin"],
+                    price: "$35"
+                },
+                {
+                    name: "Antioxidant Gel",
+                    description: "Potent antioxidant protection that strengthens and nourishes the skin barrier.",
+                    image: "✨",
+                    benefits: ["Fights environmental damage", "Hydrating formula", "Lightweight & absorbs quickly", "Transforms dehydrated skin"],
+                    price: "$45"
+                },
+                {
+                    name: "RAD (Retinyl Acetate)",
+                    description: "Advanced vitamin A derivative that renews skin and addresses signs of aging.",
+                    image: "💊",
+                    benefits: ["Reduces fine lines & wrinkles", "Improves skin texture", "Clinically proven results", "Game-changing formula"],
+                    price: "$52"
+                }
+            ],
+            guides: [
+                {
+                    title: "Dehydrated Skin",
+                    description: "Learn how to restore your skin's moisture barrier with the right Environ routine. My personal breakthrough came from addressing dehydration first.",
+                    tip: "Layer Sebuwash with Antioxidant Gel for deep hydration. Follow with appropriate moisturizer."
+                },
+                {
+                    title: "Acne & Breakouts",
+                    description: "Clear, confident skin is possible. Discover how Environ's gentle-yet-effective approach tackles breakouts without over-drying.",
+                    tip: "Sebuwash cleanses without irritation, Antioxidant Gel soothes, RAD helps prevent future breakouts."
+                },
+                {
+                    title: "Anti-Aging & Renewal",
+                    description: "Turn back the clock with RAD and proven skincare protocols. Clinical results show visible improvement in fine lines and elasticity.",
+                    tip: "Use RAD consistently 3-5x weekly. Combine with antioxidants for maximum synergy."
+                },
+                {
+                    title: "Sensitive Skin",
+                    description: "Strengthen your skin barrier with non-irritating, science-backed formulations designed for reactive and delicate skin types.",
+                    tip: "Start with Sebuwash and Antioxidant Gel. Introduce RAD slowly, 1x weekly initially."
+                },
+                {
+                    title: "Building Your Routine",
+                    description: "Confused about layering and sequencing? Learn the correct order and frequency for maximum efficacy and results.",
+                    tip: "AM: Cleanse → Antioxidant Gel → SPF. PM: Cleanse → Antioxidant Gel → RAD (3-5x weekly)."
+                },
+                {
+                    title: "Professional Consultation",
+                    description: "Get personalized recommendations tailored to your skin type and concerns. Schedule a one-on-one consultation.",
+                    tip: "Contact us for your customized skincare assessment and product recommendations."
+                }
+            ],
+            routines: [
+                {
+                    name: "Morning Routine",
+                    steps: [
+                        { name: "Cleanse", description: "Use Sebuwash to gently remove overnight oils and impurities" },
+                        { name: "Antioxidant Gel", description: "Apply to hydrate and protect skin from environmental damage" },
+                        { name: "Moisturizer", description: "Lock in hydration with a lightweight moisturizer" },
+                        { name: "Sunscreen", description: "Always finish with SPF 30+ for UV protection" }
+                    ]
+                },
+                {
+                    name: "Evening Routine",
+                    steps: [
+                        { name: "Cleanse", description: "Remove makeup and impurities with Sebuwash" },
+                        { name: "Antioxidant Gel", description: "Apply while skin is slightly damp for better absorption" },
+                        { name: "RAD (3-5x weekly)", description: "Use retinyl acetate on alternate nights for renewal" },
+                        { name: "Night Cream", description: "Apply richer moisturizer to support overnight repair" }
+                    ]
+                },
+                {
+                    name: "Weekly Treatment",
+                    steps: [
+                        { name: "Deep Cleanse", description: "Use Sebuwash twice for thorough cleansing" },
+                        { name: "Antioxidant Boost", description: "Apply extra layer of Antioxidant Gel" },
+                        { name: "Targeted Treatment", description: "Focus on areas of concern with RAD or specialized products" },
+                        { name: "Mask (Optional)", description: "Use a hydrating or treatment mask 1-2x weekly" }
+                    ]
+                }
+            ],
+            blog: [
+                {
+                    title: "How I Fixed My Dehydrated Skin in 2003",
+                    date: "March 15, 2024",
+                    excerpt: "My personal journey to discovering Environ and how it completely transformed my dehydrated, problematic skin. The breakthrough moment that changed everything.",
+                    image: "📖",
+                    link: "#"
+                },
+                {
+                    title: "The Science Behind Retinyl Acetate (RAD)",
+                    date: "March 10, 2024",
+                    excerpt: "Understanding how vitamin A derivatives work to reduce fine lines, improve texture, and promote cellular renewal. What the research shows.",
+                    image: "🔬",
+                    link: "#"
+                },
+                {
+                    title: "Why Consistency Matters in Skincare",
+                    date: "March 5, 2024",
+                    excerpt: "After 25 years using Environ, I've learned that consistency is key. Here's why sticking with your routine delivers real results.",
+                    image: "⏰",
+                    link: "#"
+                },
+                {
+                    title: "Skincare Myths That Need Debunking",
+                    date: "February 28, 2024",
+                    excerpt: "Common misconceptions about skincare, acne, and aging—debunked with science and real-world experience. Separating fact from fiction.",
+                    image: "❌",
+                    link: "#"
+                },
+                {
+                    title: "Building a Sustainable Routine for Busy People",
+                    date: "February 20, 2024",
+                    excerpt: "Yes, you can have glowing skin even with a hectic lifestyle. Simple, effective routines that take just 5 minutes.",
+                    image: "⚡",
+                    link: "#"
+                },
+                {
+                    title: "The Role of Antioxidants in Modern Skincare",
+                    date: "February 15, 2024",
+                    excerpt: "Why antioxidants are essential, how they protect your skin, and why Environ's formula is a game-changer for all skin types.",
+                    image: "🛡️",
+                    link: "#"
+                }
+            ]
+        };
+
+        // ==========================================
+        // RENDER FUNCTIONS
+        // ==========================================
+
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = content.products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${product.image}</div>
+                    <h3>${product.name}</h3>
+                    <p>${product.description}</p>
+                    <ul class="product-benefits">
+                        ${product.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+                    </ul>
+                    <div class="product-price">From ${product.price}</div>
+                    <button class="btn btn-primary" style="width: 100%;">Learn More</button>
+                </div>
+            `).join('');
+        }
+
+        function renderGuides() {
+            const container = document.getElementById('guidesContainer');
+            container.innerHTML = content.guides.map(guide => `
+                <div class="guide-card">
+                    <h3>${guide.title}</h3>
+                    <p>${guide.description}</p>
+                    <a href="#" onclick="alert('${guide.tip}'); return false;">Read Guide →</a>
+                </div>
+            `).join('');
+        }
+
+        function renderRoutines() {
+            const tabsContainer = document.getElementById('routineTabs');
+            const contentsContainer = document.getElementById('routineContents');
+            
+            tabsContainer.innerHTML = content.routines.map((routine, index) => `
+                <button class="routine-tab ${index === 0 ? 'active' : ''}" onclick="switchRoutine(${index})">
+                    ${routine.name}
+                </button>
+            `).join('');
+
+            contentsContainer.innerHTML = content.routines.map((routine, index) => `
+                <div class="routine-content ${index === 0 ? 'active' : ''}">
+                    <div class="routine-steps">
+                        ${routine.steps.map((step, stepIndex) => `
+                            <div class="routine-step">
+                                <h4><span class="step-number">${stepIndex + 1}</span>${step.name}</h4>
+                                <p>${step.description}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderBlog() {
+            const container = document.getElementById('blogContainer');
+            container.innerHTML = content.blog.map(post => `
+                <div class="blog-card">
+                    <div class="blog-image">${post.image}</div>
+                    <div class="blog-content">
+                        <div class="blog-date">${post.date}</div>
+                        <h3>${post.title}</h3>
+                        <p>${post.excerpt}</p>
+                        <a href="${post.link}" class="read-more">Read Article →</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchRoutine(index) {
+            document.querySelectorAll('.routine-tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.routine-content').forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+        }
+
+        // ==========================================
+        // INITIALIZE
+        // ==========================================
+
+        renderProducts();
+        renderGuides();
+        renderRoutines();
+        renderBlog();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
